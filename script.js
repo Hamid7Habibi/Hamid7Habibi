@@ -36,7 +36,7 @@ const FA = {
 '.community-card .btn':['تماس با من'],
 '.contact-strip h2':['سؤال یا ایده‌ای دارید؟'],
 '.contact-strip p:not(.eyebrow)':['از طریق ایمیل، تلگرام یا اینستاگرام با من در تماس باشید.'],
-'.contact-strip .btn':['ایمیل به توسعه‌دهنده'],
+'.contact-strip .btn span':['ایمیل به توسعه‌دهنده'],
 'footer p':['© Hamid7Habibi. تمام حقوق محفوظ است.'],
 'footer>a:last-child':['بازگشت به بالا ↑']
 };
