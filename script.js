@@ -43,11 +43,27 @@ const FA = {
 const EN = {};
 for (const s in FA) EN[s] = [...document.querySelectorAll(s)].map(e => e.innerHTML);
 function renderProducts(lang) {
-  const list = document.getElementById('dl-list');
-  list.innerHTML = PRODUCTS.length ? PRODUCTS.map(p =>
-    `<article class="product-card"><div class="product-info"><h3>${p.name}</h3><p>${p.platform} · v${p.version}</p><p>${p[lang]}</p><a class="btn primary" href="${p.file}" download>${lang === 'fa' ? 'دانلود' : 'Download'}</a></div></article>`
-  ).join('') : `<p>${lang === 'fa' ? 'به‌زودی' : 'Coming soon'}</p>`;
+  document.querySelectorAll('.product-card').forEach((card, i) => {
+    const box = card.querySelector('.dl-box');
+    const items = PRODUCTS.filter(p => (p.type || 'indicator') === ['ea', 'indicator', 'tv'][i]);
+    box.innerHTML = items.length ? items.map(p =>
+      `<div class="dl-item"><b>${p.name} · ${p.platform} · v${p.version}</b><span>${p[lang]}</span><a class="btn primary" href="${p.file}" download>${lang === 'fa' ? 'دانلود' : 'Download'}</a></div>`
+    ).join('') : (lang === 'fa' ? 'به‌زودی' : 'Coming soon');
+  });
 }
+document.querySelectorAll('.product-card').forEach(card => {
+  const box = document.createElement('div');
+  box.className = 'dl-box';
+  box.hidden = true;
+  card.querySelector('.product-info').append(box);
+  const link = card.querySelector('.text-link');
+  link.setAttribute('aria-expanded', 'false');
+  card.querySelectorAll('.product-art, h3, .text-link').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    box.hidden = !box.hidden;
+    link.setAttribute('aria-expanded', String(!box.hidden));
+  }));
+});
 function setLang(lang) {
   const t = lang === 'fa' ? FA : EN;
   for (const s in FA) document.querySelectorAll(s).forEach((e, i) => { if (t[s][i] !== undefined) e.innerHTML = t[s][i]; });

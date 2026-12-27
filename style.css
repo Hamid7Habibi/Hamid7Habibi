@@ -27,3 +27,7 @@
 .floating-tag b{display:flex;gap:10px;align-items:center;margin-top:8px}
 .floating-tag .ic{width:auto;min-width:24px;height:24px}
 .floating-tag svg.ic{width:30px}
+.product-grid{align-items:start}
+.product-art,.product-info h3{cursor:pointer}
+.dl-box{margin-top:14px}
+.dl-item{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid #263341;font-size:13px}
