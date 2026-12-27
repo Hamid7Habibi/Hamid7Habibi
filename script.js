@@ -47,7 +47,7 @@ function renderProducts(lang) {
     const box = card.querySelector('.dl-box');
     const items = PRODUCTS.filter(p => (p.type || 'indicator') === ['ea', 'indicator', 'tv'][i]);
     box.innerHTML = items.length ? items.map(p =>
-      `<div class="dl-item"><b>${p.name} · ${p.platform} · v${p.version}</b><span>${p[lang]}</span><a class="btn primary" href="${p.file}" download="${p.saveAs || ''}">${lang === 'fa' ? 'دانلود' : 'Download'}</a></div>`
+      `<div class="dl-item"><b>${p.name} · ${p.platform} · v${p.version}</b><span>${p[lang]}</span>${(lang === 'fa' ? p.moreFa : p.moreEn) ? `<div class="more">${lang === 'fa' ? p.moreFa : p.moreEn}</div>` : ''}<a class="btn primary" href="${p.file}" download="${p.saveAs || ''}">${lang === 'fa' ? 'دانلود' : 'Download'}</a></div>`
     ).join('') : (lang === 'fa' ? 'به‌زودی' : 'Coming soon');
   });
 }

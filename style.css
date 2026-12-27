@@ -31,3 +31,8 @@
 .product-art,.product-info h3{cursor:pointer}
 .dl-box{margin-top:14px}
 .dl-item{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid #263341;font-size:13px}
+.guide h2{text-align:center}
+.guide details{border:1px solid #263341;border-radius:12px;padding:14px 18px;margin:10px 0;background:#10151d}
+.guide summary{cursor:pointer;font-weight:700}
+html[lang=en] .g-fa,html[lang=fa] .g-en{display:none}
+.more{white-space:pre-line;color:#c6d0dc}
