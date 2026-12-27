@@ -9,3 +9,55 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   toggle?.setAttribute('aria-expanded', 'false');
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const FA = {
+'.nav a':['خانه','محصولات','پلتفرم‌ها','درباره من','تماس'],
+'.header-cta':['مشاهده ابزارها'],
+'.eyebrow':['معامله‌گری الگوریتمی و توسعه','ابزارها و منابع','درباره توسعه‌دهنده','در ارتباط باشید'],
+'.hero h1':['ابزارهای حرفه‌ای معاملاتی<br>برای <span class="green">متاتریدر</span> و <span class="blue">تریدینگ‌ویو</span>'],
+'.lead':['اکسپرت‌ها، اندیکاتورها و ابزارهای کاربردی برای معامله‌ای هوشمندتر.'],
+'.checks span':['راهنمای روشن','ابزارهای کاربردی','به‌روزرسانی‌ها'],
+'.hero-actions a':['مشاهده محصولات','آشنایی با توسعه‌دهنده'],
+'.floating-tag':['ابزارهای معاملاتی <b>MT4 / MT5 / TV</b>'],
+'.benefits b':['سبک','ساده و کاربردی','مستندات','به‌روزرسانی محصول'],
+'.benefits small':['طراحی‌شده با توجه به کارایی','تنظیمات و راهنمای خوانا','راهنمای نصب و استفاده','انتشار نسخه‌های جدید'],
+'#products h2':['محصولات'],
+'#products .section-heading p:last-child':['ابزارهای مناسب پلتفرم معاملاتی خود را پیدا کنید.'],
+'#products h3':['اکسپرت‌ها','اندیکاتورها','ابزارهای تریدینگ‌ویو'],
+'#products .product-info p':['سیستم‌های معاملاتی خودکار و دستیارهای متاتریدر.','اندیکاتورهای اختصاصی برای تحلیل، سطوح و هشدارها.','اسکریپت‌ها و ابزارهای نمودار در تریدینگ‌ویو.'],
+'#products li':['جزئیات محصول و راهنمای تنظیم','نسخه و پلتفرم','لینک دانلود','توضیح اندیکاتورها','ورودی‌ها و هشدارها','راهنمای نصب','امکانات و روش استفاده','نحوه دسترسی و انتشار','نکات تنظیم و به‌روزرسانی'],
+'.text-link':['دانلود اکسپرت‌ها','دانلود اندیکاتورها','مشاهده ابزارها'],
+'#dl-title':['دانلودها'],
+'.about-avatar p':['معامله‌گری · توسعه · ابزار'],
+'.about-copy h2':['به <span class="green">Hamid7Habibi</span> خوش آمدید'],
+'.about-copy p:not(.eyebrow)':['این سایت خانه ابزارها، اکسپرت‌ها و اندیکاتورهای من برای MT4، MT5 و تریدینگ‌ویو است. اطلاعات محصولات، دانلودها و راهنماها را اینجا منتشر می‌کنم.','هیچ تضمینی برای سود یا عملکرد وجود ندارد. پیش از استفاده واقعی، ابزارها را با دقت آزمایش کنید.'],
+'.community-card h3':['با هم رشد کنیم'],
+'.community-card p':['برای ابزارها و نسخه‌های جدید دوباره سر بزنید.'],
+'.community-card .btn':['تماس با من'],
+'.contact-strip h2':['سؤال یا ایده‌ای دارید؟'],
+'.contact-strip p:not(.eyebrow)':['از طریق ایمیل با من در تماس باشید.'],
+'.contact-strip .btn':['ایمیل به توسعه‌دهنده'],
+'footer p':['© Hamid7Habibi. تمام حقوق محفوظ است.'],
+'footer>a:last-child':['بازگشت به بالا ↑']
+};
+const EN = {};
+for (const s in FA) EN[s] = [...document.querySelectorAll(s)].map(e => e.innerHTML);
+function renderProducts(lang) {
+  const list = document.getElementById('dl-list');
+  list.innerHTML = PRODUCTS.length ? PRODUCTS.map(p =>
+    `<article class="product-card"><div class="product-info"><h3>${p.name}</h3><p>${p.platform} · v${p.version}</p><p>${p[lang]}</p><a class="btn primary" href="${p.file}" download>${lang === 'fa' ? 'دانلود' : 'Download'}</a></div></article>`
+  ).join('') : `<p>${lang === 'fa' ? 'به‌زودی' : 'Coming soon'}</p>`;
+}
+function setLang(lang) {
+  const t = lang === 'fa' ? FA : EN;
+  for (const s in FA) document.querySelectorAll(s).forEach((e, i) => { if (t[s][i] !== undefined) e.innerHTML = t[s][i]; });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  document.querySelector('.lang').textContent = lang === 'fa' ? 'English' : 'فارسی';
+  renderProducts(lang);
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+document.querySelector('.lang').addEventListener('click', () => setLang(document.documentElement.lang === 'fa' ? 'en' : 'fa'));
+let saved = 'en';
+try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+setLang(saved);
